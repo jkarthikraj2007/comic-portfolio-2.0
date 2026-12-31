@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --desk-bg: #ebe3d3;
+    --paper: #faf6ee;
+    --paper-alt: #f1eadd;
+    --ink: #181412;
+    --ink-muted: #5a5248;
+    --rule: #d5cbb8;
+    --cobalt: #1f5aa6;
+    --vermilion: #c23b2b;
+    --ochre: #c88a14;
+    --shadow-ink: #181412;
+  }
+
+  .dark {
+    --desk-bg: #0f0e11;
+    --paper: #19171c;
+    --paper-alt: #221f26;
+    --ink: #f3ede3;
+    --ink-muted: #aba297;
+    --rule: #342f3a;
+    --cobalt: #6da5ee;
+    --vermilion: #ec7061;
+    --ochre: #eab955;
+    --shadow-ink: #070608;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--desk-bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--desk-bg);
+    background-image: radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Tactile book & comic print surfaces */
+.comic-book-shell {
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--shadow-ink);
+}
+
+.comic-panel {
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comic-panel-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
+}
+
+.comic-panel-interactive:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+
+.comic-btn-primary {
+  background-color: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--cobalt);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comic-btn-primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--cobalt);
+}
+
+.comic-btn-primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--cobalt);
+}
+
+.comic-btn-secondary {
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comic-btn-secondary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
+/* Book center spine crease */
+.book-spine {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--ink) 8%, transparent) 42%,
+    color-mix(in srgb, var(--ink) 18%, transparent) 50%,
+    color-mix(in srgb, var(--ink) 8%, transparent) 58%,
+    transparent 100%
+  );
+}
+
+/* Subtle halftone stipple strip for print rhythm */
+.halftone-band {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ink) 20%, transparent) 1px,
+    transparent 1.15px
+  );
+  background-size: 6px 6px;
+}
+
+/* 3D-feel compositor-only page flip animation */
+@keyframes pageTurnForward {
+  0% {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(-6deg) translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1800px) rotateY(0deg) translateX(0);
+  }
+}
+
+@keyframes pageTurnBackward {
+  0% {
+    opacity: 0;
+    transform: perspective(1800px) rotateY(6deg) translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1800px) rotateY(0deg) translateX(0);
+  }
+}
+
+.animate-turn-next {
+  animation: pageTurnForward 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-turn-prev {
+  animation: pageTurnBackward 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Crisp warm-print image integration */
+.dark .comic-art-blend {
+  filter: brightness(0.9) contrast(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-turn-next,
+  .animate-turn-prev {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
