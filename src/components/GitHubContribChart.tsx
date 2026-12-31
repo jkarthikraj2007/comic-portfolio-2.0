@@ -33,13 +33,13 @@ function getLevelClass(level: 0 | 1 | 2 | 3 | 4): string {
     case 0:
       return 'bg-[var(--paper-alt)] border-[var(--rule)]';
     case 1:
-      return 'bg-[#bfd4ef] dark:bg-[#274066] border-[#96b6df] dark:border-[#395b8e]';
+      return 'bg-[#a5f3fc] dark:bg-[#164e63] border-[#67e8f9] dark:border-[#0e7490]';
     case 2:
-      return 'bg-[#6c9bd8] dark:bg-[#3e6eb0] border-[#4f7fbe] dark:border-[#5588cf]';
+      return 'bg-[#06b6d4] dark:bg-[#0891b2] border-[#0e7490] dark:border-[#22d3ee]';
     case 3:
-      return 'bg-[#1f5aa6] dark:bg-[#6da5ee] border-[#184887] dark:border-[#8bb9f3]';
+      return 'bg-[#4338ca] dark:bg-[#6366f1] border-[#312e81] dark:border-[#818cf8]';
     case 4:
-      return 'bg-[#c23b2b] dark:bg-[#ec7061] border-[#9c2f22] dark:border-[#f29185]';
+      return 'bg-[#e63946] dark:bg-[#ff5c68] border-[#9f1239] dark:border-[#fda4af]';
   }
 }
 

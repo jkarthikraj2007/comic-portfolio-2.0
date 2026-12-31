@@ -5,7 +5,7 @@ export const HOBBY_DESK_ILLUSTRATION = '/src/assets/images/hobby_comic_desk_1798
 
 export const PROFILE = {
   fullName: 'J Karthik Raj',
-  shortName: 'Karthik Raj',
+  shortName: 'J Karthik Raj',
   githubUsername: 'jkarthikraj2007',
   email: 'rajkarthik622@gmail.com',
   phone: '+91-9380867769',
@@ -37,6 +37,11 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Web',
     featured: true,
     role: 'Full-Stack Developer',
+    captionBox: 'CASE #01 // FULL-STACK',
+    speechBubble: 'Atomic FIFO blood dispatch built on Node.js + SQLite!',
+    badgeLabel: 'LIVE!',
+    badgeAccent: 'crimson',
+    sfx: 'DEPLOYED!',
     summary:
       'Clinical blood bank management system with atomic FIFO dispatch, ABO/Rh compatibility checks, and donor cooldown enforcement.',
     problem:
@@ -59,6 +64,11 @@ export const PROJECTS: ProjectItem[] = [
     category: 'AI / ML',
     featured: true,
     role: 'ML & Full-Stack Developer',
+    captionBox: 'CASE #02 // FORENSICS',
+    speechBubble: 'Five forensic signal checks + PyTorch ELA-CNN!',
+    badgeLabel: 'LIVE!',
+    badgeAccent: 'cyan',
+    sfx: 'SCAN!',
     summary:
       'Multi-modal digital image forensics platform combining five signal-processing modules and an optional PyTorch CNN to detect tampering.',
     problem:
@@ -81,6 +91,11 @@ export const PROJECTS: ProjectItem[] = [
     category: 'AI / ML',
     featured: true,
     role: 'ML Engineer',
+    captionBox: 'CASE #03 // ML MODEL',
+    speechBubble: 'Predicts Indian domestic flight fares in real time!',
+    badgeLabel: 'ML MODEL',
+    badgeAccent: 'yellow',
+    sfx: 'ZOOM!',
     summary:
       'End-to-end machine learning web app forecasting Indian domestic flight fares using Gradient Boosting regression and Streamlit.',
     problem:
@@ -102,6 +117,11 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     category: 'Web3',
     role: 'Smart Contract Developer',
+    captionBox: 'CASE #04 // WEB3 FHE',
+    speechBubble: 'Encrypted on-chain state computed via CoFHE!',
+    badgeLabel: 'OPEN SOURCE',
+    badgeAccent: 'indigo',
+    sfx: 'SEALED!',
     summary:
       'Hardhat-based Solidity project exploring Fhenix / CoFHE fully homomorphic encryption so contract state stays encrypted during computation.',
     problem:
@@ -122,6 +142,11 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     category: 'Mobile',
     role: 'Flutter Frontend Lead (Team)',
+    captionBox: 'CASE #05 // FLUTTER',
+    speechBubble: 'Offline-first scrap app with Hindi & Marathi UI!',
+    badgeLabel: 'OPEN SOURCE',
+    badgeAccent: 'cyan',
+    sfx: 'SHIPPED!',
     summary:
       'Offline-first Flutter app connecting scrap collectors and households with material pricing, scanning, nearby recyclers, and earnings logs.',
     problem:
@@ -142,6 +167,11 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     category: 'Concept',
     role: 'Team Lead · Buildathon',
+    captionBox: 'CASE #06 // BUILDATHON',
+    speechBubble: 'Built for Google Startup Buildathon India 2026!',
+    badgeLabel: 'NEW!',
+    badgeAccent: 'yellow',
+    sfx: 'ROUTE!',
     summary:
       'AI-powered travel planning startup concept turning destination, duration, budget, and group size into practical day-by-day itineraries.',
     problem:
@@ -162,6 +192,11 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     category: 'Concept',
     role: 'Concept & Systems Designer',
+    captionBox: 'CASE #07 // AGRITECH',
+    speechBubble: 'Soil, weather & schemes in one farmer assistant!',
+    badgeLabel: 'CONCEPT',
+    badgeAccent: 'yellow',
+    sfx: 'GROW!',
     summary:
       'AgriTech hackathon concept uniting crop planning, soil health guidance, weather risk, selling advice, and government schemes.',
     problem:
@@ -182,6 +217,11 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     category: 'Concept',
     role: 'Dashboard Architect',
+    captionBox: 'CASE #08 // OSINT',
+    speechBubble: 'Unified satellite & news risk radar view!',
+    badgeLabel: 'CONCEPT',
+    badgeAccent: 'crimson',
+    sfx: 'PING!',
     summary:
       'AI-assisted border threat intelligence concept blending open-source news, social signals, and satellite summaries into one risk view.',
     problem:
@@ -202,6 +242,11 @@ export const PROJECTS: ProjectItem[] = [
     year: '2025',
     category: 'Web3',
     role: 'Hackathon Developer',
+    captionBox: 'CASE #09 // ERC-20',
+    speechBubble: 'MetaMask + Hardhat + Solidity end to end!',
+    badgeLabel: 'OPEN SOURCE',
+    badgeAccent: 'indigo',
+    sfx: 'MINT!',
     summary:
       'ERC-20 token deployment and wallet-interaction dApp built with Hardhat, Solidity, MetaMask, and Node.js on an EVM network.',
     problem:
@@ -222,6 +267,11 @@ export const PROJECTS: ProjectItem[] = [
     year: '2025',
     category: 'IoT',
     role: 'Embedded Systems Student',
+    captionBox: 'CASE #10 // HARDWARE',
+    speechBubble: 'Ultrasonic tank monitor stopping overflows!',
+    badgeLabel: 'IOT BUILD',
+    badgeAccent: 'cyan',
+    sfx: 'ALERT!',
     summary:
       'Arduino-based IoT hardware monitor measuring water tank levels with sensor thresholds and real-time alert logic.',
     problem:
@@ -247,6 +297,7 @@ export const HOBBIES = [
     handleLabel: '@firstdraft.scripts',
     handleUrl: 'https://instagram.com/firstdraft.scripts',
     details: ['KIT Scenarist', 'Better Fountain', 'Panel Storyboarding', 'Theme Composition'],
+    accent: 'crimson' as const,
   },
   {
     id: 'dev-content',
@@ -258,6 +309,7 @@ export const HOBBIES = [
     handleLabel: '@jkr.missing.semicolon',
     handleUrl: 'https://instagram.com/jkr.missing.semicolon',
     details: ['Build Logs', 'Dev Sketches', 'Debugging Stories', 'Student Life'],
+    accent: 'cyan' as const,
   },
   {
     id: 'cinema-music',
@@ -269,6 +321,7 @@ export const HOBBIES = [
     handleLabel: undefined,
     handleUrl: undefined,
     details: ['Atmospheric Thrillers', 'Slice-of-Life Anime', 'Tamil Cinema Scores', 'Indian Soundtracks'],
+    accent: 'indigo' as const,
   },
 ];
 
@@ -345,7 +398,7 @@ export const BOOK_SPREADS = [
 ] as const;
 
 export const INITIAL_STICKERS = [
-  { id: 'issue', label: "CSIT '29", accent: 'cobalt' as const, x: 0, y: 185, rotate: -6 },
-  { id: 'comic', label: 'Left Behind', accent: 'vermilion' as const, x: 0, y: 420, rotate: 5 },
-  { id: 'city', label: 'Bengaluru', accent: 'ochre' as const, x: 0, y: 500, rotate: -4 },
+  { id: 'issue', label: "CSIT '29", accent: 'indigo' as const, x: 0, y: 185, rotate: -7 },
+  { id: 'comic', label: 'Left Behind', accent: 'crimson' as const, x: 0, y: 410, rotate: 6 },
+  { id: 'city', label: 'Bengaluru', accent: 'yellow' as const, x: 0, y: 505, rotate: -4 },
 ];

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, X } from 'lucide-react';
 import type { ProjectItem } from '../utils/portfolioFilters';
 import { ComicSpotIllustration } from './ComicSpotIllustrations';
+import { CaptionBox, ComicBadge, SpeechBubble } from './ComicElements';
 
 interface ProjectDossierModalProps {
   project: ProjectItem | null;
@@ -42,7 +43,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="dossier-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
@@ -50,17 +51,20 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 pb-4 border-b-2 border-[var(--ink)]">
-          <div>
-            <p className="text-xs font-mono-num text-[var(--ink-muted)] mb-1">
-              Case file {project.index} · {project.category} · {project.year}
-            </p>
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <CaptionBox>{project.captionBox}</CaptionBox>
+              <ComicBadge label={project.badgeLabel} accent={project.badgeAccent} rotate={-2} />
+            </div>
             <h2
               id="dossier-title"
-              className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink)]"
+              className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink)] pt-1"
             >
               {project.title}
             </h2>
-            <p className="text-sm text-[var(--ink-muted)] mt-1">{project.role}</p>
+            <p className="text-sm text-[var(--ink-muted)] font-mono-num">
+              {project.role} · {project.year}
+            </p>
           </div>
           <button
             type="button"
@@ -72,7 +76,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
           </button>
         </div>
 
-        <div className="my-5 border-2 border-[var(--ink)] bg-[var(--paper-alt)] overflow-hidden aspect-[16/9]">
+        <div className="my-5 border-2 border-[var(--ink)] bg-[#FACC15] overflow-hidden aspect-[16/9]">
           {project.imageSrc && !imageError ? (
             <img
               src={project.imageSrc}
@@ -86,9 +90,13 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
           )}
         </div>
 
+        <SpeechBubble tail="top-left" className="mb-5">
+          &ldquo;{project.speechBubble}&rdquo;
+        </SpeechBubble>
+
         <div className="space-y-5">
           <div>
-            <h3 className="font-display text-sm font-bold text-[var(--ink)] mb-1.5">
+            <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[var(--ink)] mb-1.5">
               Problem statement
             </h3>
             <p className="text-sm sm:text-[15px] text-[var(--ink-muted)] leading-relaxed">
@@ -97,7 +105,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-bold text-[var(--ink)] mb-2">
+            <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[var(--ink)] mb-2">
               Key highlights
             </h3>
             <ul className="space-y-2 text-sm sm:text-[15px] text-[var(--ink)] leading-relaxed list-disc pl-5">
@@ -118,7 +126,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
                   href={project.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="comic-btn-secondary inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold whitespace-nowrap"
+                  className="comic-btn-secondary inline-flex items-center gap-2 px-4 py-2 text-sm font-bold whitespace-nowrap"
                 >
                   <Github className="w-4 h-4" />
                   Source code
@@ -129,7 +137,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="comic-btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold whitespace-nowrap"
+                  className="comic-btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm font-bold whitespace-nowrap"
                 >
                   Live demo
                   <ExternalLink className="w-4 h-4" />
@@ -143,7 +151,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('prev')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--cobalt)] cursor-pointer py-1"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ink)] hover:text-[var(--comic-crimson)] cursor-pointer py-1"
           >
             <ArrowLeft className="w-4 h-4" />
             Previous project
@@ -151,7 +159,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('next')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--cobalt)] cursor-pointer py-1"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ink)] hover:text-[var(--comic-crimson)] cursor-pointer py-1"
           >
             Next project
             <ArrowRight className="w-4 h-4" />

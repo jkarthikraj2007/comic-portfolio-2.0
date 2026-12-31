@@ -33,14 +33,14 @@ export const TopBar: React.FC<TopBarProps> = ({ activeSpread, viewMode, onNaviga
             e.preventDefault();
             handleSelect(0, 'cover');
           }}
-          className="font-display text-lg font-extrabold tracking-tight text-[var(--ink)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--cobalt)]"
+          className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[var(--ink)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--comic-indigo)]"
         >
-          {PROFILE.shortName}
+          {PROFILE.fullName}
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium"
+          className="hidden md:flex items-center gap-7 text-sm font-semibold"
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -56,9 +56,9 @@ export const TopBar: React.FC<TopBarProps> = ({ activeSpread, viewMode, onNaviga
                   handleSelect(item.spreadIndex, item.sectionId);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--cobalt)] ${
+                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--comic-indigo)] ${
                   isActive
-                    ? 'border-[var(--vermilion)] text-[var(--ink)] font-semibold'
+                    ? 'border-[var(--comic-crimson)] text-[var(--ink)]'
                     : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--ink)]'
                 }`}
               >
@@ -72,7 +72,7 @@ export const TopBar: React.FC<TopBarProps> = ({ activeSpread, viewMode, onNaviga
           <button
             type="button"
             onClick={() => handleSelect(5, 'colophon')}
-            className="comic-btn-primary hidden sm:inline-flex items-center px-4 py-1.5 text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cobalt)]"
+            className="comic-btn-primary hidden sm:inline-flex items-center px-4 py-1.5 text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--comic-indigo)]"
           >
             Contact
           </button>
@@ -99,7 +99,7 @@ export const TopBar: React.FC<TopBarProps> = ({ activeSpread, viewMode, onNaviga
               key={item.sectionId}
               type="button"
               onClick={() => handleSelect(item.spreadIndex, item.sectionId)}
-              className="w-full text-left px-3 py-2.5 text-sm font-medium text-[var(--ink)] hover:bg-[var(--paper-alt)] cursor-pointer"
+              className="w-full text-left px-3 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--paper-alt)] cursor-pointer"
             >
               {item.label}
             </button>
@@ -107,7 +107,7 @@ export const TopBar: React.FC<TopBarProps> = ({ activeSpread, viewMode, onNaviga
           <button
             type="button"
             onClick={() => handleSelect(5, 'colophon')}
-            className="comic-btn-primary mt-2 w-full py-2.5 text-sm font-semibold text-center cursor-pointer"
+            className="comic-btn-primary mt-2 w-full py-2.5 text-sm font-bold text-center cursor-pointer"
           >
             Contact
           </button>

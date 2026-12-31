@@ -1,5 +1,7 @@
 export type ProjectCategory = 'All' | 'Web' | 'AI / ML' | 'Web3' | 'Mobile' | 'Concept' | 'IoT';
 
+export type BadgeAccent = 'cyan' | 'crimson' | 'yellow' | 'indigo';
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -16,6 +18,11 @@ export interface ProjectItem {
   imageSrc?: string;
   illustrationKey?: 'vault' | 'kabadiwala' | 'safarsmart' | 'earthworm' | 'wildshield' | 'shardeum' | 'water';
   featured?: boolean;
+  captionBox: string;
+  speechBubble: string;
+  badgeLabel: string;
+  badgeAccent: BadgeAccent;
+  sfx: string;
 }
 
 export function filterProjects(

@@ -20,6 +20,11 @@ const sampleProjects: ProjectItem[] = [
     role: 'Developer',
     highlights: ['FIFO dispatch'],
     stack: ['Node.js'],
+    captionBox: 'CASE #01',
+    speechBubble: 'Built with SQLite!',
+    badgeLabel: 'LIVE!',
+    badgeAccent: 'crimson',
+    sfx: 'DEPLOYED!',
   },
   {
     id: 'pixelproof',
@@ -32,6 +37,11 @@ const sampleProjects: ProjectItem[] = [
     role: 'Developer',
     highlights: ['ELA + CNN'],
     stack: ['Python'],
+    captionBox: 'CASE #02',
+    speechBubble: 'Forensics + CNN!',
+    badgeLabel: 'LIVE!',
+    badgeAccent: 'cyan',
+    sfx: 'SCAN!',
   },
   {
     id: 'vault',
@@ -44,6 +54,11 @@ const sampleProjects: ProjectItem[] = [
     role: 'Developer',
     highlights: ['CoFHE'],
     stack: ['Solidity'],
+    captionBox: 'CASE #03',
+    speechBubble: 'Encrypted on-chain!',
+    badgeLabel: 'OPEN SOURCE',
+    badgeAccent: 'indigo',
+    sfx: 'SEALED!',
   },
 ];
 

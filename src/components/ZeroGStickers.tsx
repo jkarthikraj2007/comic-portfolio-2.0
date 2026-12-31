@@ -4,7 +4,7 @@ import { INITIAL_STICKERS } from '../data/portfolioData';
 interface StickerState {
   id: string;
   label: string;
-  accent: 'cobalt' | 'vermilion' | 'ochre';
+  accent: 'indigo' | 'crimson' | 'yellow' | 'cyan';
   x: number;
   y: number;
   rotate: number;
@@ -17,9 +17,10 @@ interface ZeroGStickersProps {
 }
 
 const ACCENT_STYLES: Record<StickerState['accent'], string> = {
-  cobalt: 'bg-[var(--cobalt)] text-[#faf6ee]',
-  vermilion: 'bg-[var(--vermilion)] text-[#faf6ee]',
-  ochre: 'bg-[var(--ochre)] text-[#181412]',
+  indigo: 'bg-[#4338CA] text-[#FAF7F0]',
+  crimson: 'bg-[#E63946] text-[#FAF7F0]',
+  yellow: 'bg-[#FACC15] text-[#111111]',
+  cyan: 'bg-[#06B6D4] text-[#111111]',
 };
 
 export const ZeroGStickers: React.FC<ZeroGStickersProps> = ({ zeroG }) => {
@@ -53,11 +54,11 @@ export const ZeroGStickers: React.FC<ZeroGStickersProps> = ({ zeroG }) => {
           let nvx = s.vx;
           let nvy = s.vy;
 
-          if (nx < -60 || nx > 60) nvx = -nvx;
-          if (ny < 60 || ny > 540) nvy = -nvy;
+          if (nx < -52 || nx > 52) nvx = -nvx;
+          if (ny < 72 || ny > 540) nvy = -nvy;
 
-          nx = Math.max(-60, Math.min(60, nx));
-          ny = Math.max(60, Math.min(540, ny));
+          nx = Math.max(-52, Math.min(52, nx));
+          ny = Math.max(72, Math.min(540, ny));
 
           return {
             ...s,
@@ -120,7 +121,7 @@ export const ZeroGStickers: React.FC<ZeroGStickersProps> = ({ zeroG }) => {
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             aria-label={`Drag sticker: ${s.label}`}
-            className={`pointer-events-auto fixed top-0 ${anchorSide} px-2.5 py-1 text-[11px] font-display font-bold border-2 border-[var(--ink)] shadow-[3px_3px_0_var(--shadow-ink)] select-none cursor-grab active:cursor-grabbing whitespace-nowrap ${ACCENT_STYLES[s.accent]}`}
+            className={`pointer-events-auto fixed top-0 ${anchorSide} px-2.5 py-1 text-[11px] font-display font-extrabold uppercase tracking-wide border-2 border-[#111111] shadow-[3px_3px_0_#111111] select-none cursor-grab active:cursor-grabbing whitespace-nowrap ${ACCENT_STYLES[s.accent]}`}
             style={{
               transform: `translate3d(${s.x}px, ${s.y}px, 0) rotate(${s.rotate.toFixed(1)}deg)`,
             }}
